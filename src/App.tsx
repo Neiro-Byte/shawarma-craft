@@ -732,8 +732,9 @@ export default function App(){
     </div>
    </header>
    <section className="intro">
+    <span className="intro-eyebrow">ТВОЯ МАЛЕНЬКАЯ 3D-КУХНЯ</span>
     <h1>{catalog.settings.slogan}</h1>
-    <p>До трёх шаурм в демо-заказе, у каждой свой состав.</p>
+    <div className="intro-copy"><p>Собери свой вкус. Мы добавим немного магии.</p><span className="intro-footnote">Начинки · ASMR · спокойный lo-fi</span></div>
    </section>
   </div>
   <nav className="kitchen-nav" aria-label="Разделы меню">
@@ -776,6 +777,7 @@ export default function App(){
      : <button type="button" className="scene-toggle" onClick={()=>setSceneRequested(true)}>Открыть 3D-кухню</button>
     : <button type="button" className="scene-toggle" onClick={toggle3D}>Включить 3D</button>}
   </div>}
+  {!locked&&<div className="craft-guide" aria-label="Как сделать заказ"><span><b>01</b> Выбери рецепт</span><span><b>02</b> Добавь своё</span><span><b>03</b> Заверни и забери</span></div>}
   <section className={show3D?'play-layout':'play-layout play-layout-quick'}>
    {show3D&&<div ref={stageRef} className={'stage '+(!sceneRequested?'stage-preview ':'')+(inspect?'inspecting':'')}>
     <div className="stage-top"><span className="live-label" role="status"><i/>{stageLabel}</span></div>
@@ -791,8 +793,10 @@ export default function App(){
        }}
        onReady={()=>onCooked(order?.snapshot.id)}/>
      </Suspense>
-    </SceneBoundary>:<div className="fallback">
-     <button type="button" className="scene-toggle" onClick={()=>setSceneRequested(true)}>Открыть 3D-кухню</button>
+    </SceneBoundary>:<div className="fallback kitchen-preview">
+     <div className="preview-orbit" aria-hidden="true"><div className="preview-plate"><div className="preview-wrap"><div className="preview-filling"><span/><span/><span/><span/><span/><span/></div></div><i className="preview-leaf"/><i className="preview-tomato"/></div></div>
+     <div className="preview-caption"><small>СОБИРАЙ. ЭКСПЕРИМЕНТИРУЙ. ПРОБУЙ.</small><strong>Твой вкус. Твоя кухня.</strong></div>
+     <button type="button" className="scene-toggle" onClick={()=>setSceneRequested(true)}>Открыть 3D-кухню <ArrowUpRight size={17} aria-hidden="true"/></button>
     </div>}
     <div className="stage-bottom"><span><Move size={14} aria-hidden="true"/> Вращай и приближай сцену</span></div>
     {!locked&&batches.length===0&&<div className="scene-hint">Начни с любимого ингредиента <ArrowRight size={16}/></div>}

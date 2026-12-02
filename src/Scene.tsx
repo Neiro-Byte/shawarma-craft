@@ -674,7 +674,7 @@ function World({batches,animateRecipe=false,recipeBatches,phase,inspect,grill,on
   const stop=watchTimeline(tl);
   return()=>{stop();if(!finished){camera.position.copy(homeCamera);target.copy(homeTarget);camera.lookAt(target);invalidate()}setCutFocus(false);onCutActiveChange?.(false)};
  },[chickenCutKey,camera,invalidate,onCutActiveChange]);
- return <><color attach="background" args={['#c8c1b6']}/><fog attach="fog" args={['#c8c1b6',16,45]}/><ambientLight intensity={.76}/><hemisphereLight args={['#fff1da','#817e72',.72]}/><directionalLight key={shadowSize} position={[-3,8,5]} intensity={2.28} color="#fff7e9" castShadow shadow-mapSize={[shadowSize,shadowSize]} shadow-camera-left={-7} shadow-camera-right={7} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-bias={-.0005}/><directionalLight position={[5,4,-3]} intensity={1.12} color="#ffe7bb"/>
+ return <><color attach="background" args={['#e3dfd0']}/><fog attach="fog" args={['#e3dfd0',19,48]}/><ambientLight intensity={.58}/><hemisphereLight args={['#fff6e3','#758978',.85]}/><directionalLight key={shadowSize} position={[-3,8,5]} intensity={2.5} color="#fff0d6" castShadow shadow-mapSize={[shadowSize,shadowSize]} shadow-camera-left={-7} shadow-camera-right={7} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-bias={-.0005}/><directionalLight position={[5,4,-3]} intensity={.88} color="#d9efe1"/>
  <KitchenProps active={phase==='build'&&!hasServingOrder} onIngredientPick={onIngredientPick} availableIngredientIds={availableIngredientIds} stationView={stationView} chickenCutKey={chickenCutKey} liftedSauces={liftedSauces} onSound={onSound}/>
  <ContactGrill root={grillRoot} lid={lid} heating={heating} enabled={grill}/>
  <ServingShelf/>
